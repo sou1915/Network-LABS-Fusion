@@ -1,4 +1,12 @@
-# Network LABS
+# Network LABS · Fusion
+
+Ce dépôt réunit les trois parties du projet, à jour :
+
+| Partie | Dossier | Ce qu’elle fait | Lancer |
+| --- | --- | --- | --- |
+| **V2** | [`v2/`](v2/README.md) | Simulateur en Python pur (Tk), sur Windows, macOS et Linux : CLI Cisco IOS et IOS XE fidèle, invite de commandes Windows, VLAN, DHCP, NAT, ACL, VXLAN, OSPF, vrai Internet, mode simulation trame par trame | `cd v2` puis `python -m netlabs` |
+| **Fusion Studio** | [`fusion/`](FUSION.md) | Studio web qui compare V2 avec de vraies VM Linux (QEMU, FRRouting, nftables). En OSPF, les routeurs V2 du WAN parlent OSPF eux aussi, et leur CLI répond avec les textes d’IOS | `bash fusion.sh studio --wan` (les VM demandent Ubuntu x86_64 et `bash fusion.sh setup`) |
+| **V1** | `network_labs/` | Atelier à micro-VM Firecracker, décrit ci-dessous | `python3 -m network_labs` |
 
 > Architecture cible : **une micro-VM Linux par nœud**, ressources réelles,
 > CLI/web de l’équipement traduites vers le guest, et connexion future aux
@@ -17,7 +25,7 @@ et les scénarios générés. `python3 -m network_labs` ouvre directement l'atel
 Sous Ubuntu x86_64 avec Git, installez les images puis lancez Studio depuis le dépôt.
 
 ```bash
-git clone --depth 1 https://github.com/sou1915/Network-LABS.git Network-LABS-Fusion
+git clone --depth 1 https://github.com/sou1915/Network-LABS-Fusion.git
 cd Network-LABS-Fusion
 bash fusion.sh setup
 bash fusion.sh studio --firewall
@@ -35,8 +43,8 @@ Sous Ubuntu/Debian/Mint :
 ```bash
 sudo apt update
 sudo apt install -y git python3 python3-tk
-git clone https://github.com/sou1915/Network-LABS.git
-cd Network-LABS
+git clone https://github.com/sou1915/Network-LABS-Fusion.git
+cd Network-LABS-Fusion
 python3 -m network_labs
 ```
 
@@ -55,7 +63,7 @@ Ou comme paquet Python (commandes `network-labs` pour l'atelier, `network-labs-l
 
 ```bash
 python3 -m venv --system-site-packages ~/.venv-network-labs
-~/.venv-network-labs/bin/pip install ./Network-LABS
+~/.venv-network-labs/bin/pip install ./Network-LABS-Fusion
 ~/.venv-network-labs/bin/network-labs
 ```
 
@@ -64,8 +72,8 @@ python3 -m venv --system-site-packages ~/.venv-network-labs
 L'atelier s'ouvre aussi sous Windows et macOS (Python 3.12 de python.org, qui inclut Tkinter), sans KVM :
 
 ```bash
-git clone https://github.com/sou1915/Network-LABS.git
-cd Network-LABS
+git clone https://github.com/sou1915/Network-LABS-Fusion.git
+cd Network-LABS-Fusion
 python -m network_labs
 ```
 
